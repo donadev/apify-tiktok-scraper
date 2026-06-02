@@ -1,0 +1,50 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-profile-scraper",
+    "title": "TikTok Profile Scraper",
+    "description": "Scrape per-video stats (views, likes, saves, comments, shares) from TikTok profiles.",
+    "version": "0.1",
+    "meta": {
+        "templateId": "ts-empty"
+    },
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "TikTok video stats",
+            "views": {
+                "overview": {
+                    "title": "Video stats overview",
+                    "transformation": {
+                        "fields": [
+                            "profile",
+                            "videoId",
+                            "url",
+                            "views",
+                            "likes",
+                            "saves",
+                            "comments",
+                            "shares",
+                            "createTime"
+                        ]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "profile": { "label": "Profile", "format": "text" },
+                            "videoId": { "label": "Video ID", "format": "text" },
+                            "url": { "label": "URL", "format": "link" },
+                            "views": { "label": "Views", "format": "number" },
+                            "likes": { "label": "Likes", "format": "number" },
+                            "saves": { "label": "Saves", "format": "number" },
+                            "comments": { "label": "Comments", "format": "number" },
+                            "shares": { "label": "Shares", "format": "number" },
+                            "createTime": { "label": "Created", "format": "date" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

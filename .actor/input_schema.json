@@ -1,0 +1,40 @@
+{
+    "title": "TikTok Profile Scraper input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "profiles": {
+            "title": "Profiles",
+            "type": "array",
+            "description": "TikTok usernames (with or without @) or full profile URLs.",
+            "editor": "stringList",
+            "prefill": ["@tiktok"],
+            "example": ["@tiktok", "https://www.tiktok.com/@nasa"]
+        },
+        "maxVideosPerProfile": {
+            "title": "Max videos per profile",
+            "type": "integer",
+            "description": "Stop after collecting this many videos per profile. 0 = no limit (scroll to end).",
+            "default": 100,
+            "minimum": 0
+        },
+        "maxScrolls": {
+            "title": "Max scrolls (safety cap)",
+            "type": "integer",
+            "description": "Hard cap on scroll iterations per profile to avoid infinite loops.",
+            "default": 80,
+            "minimum": 1
+        },
+        "proxyConfiguration": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Residential proxy strongly recommended. TikTok blocks datacenter IPs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            }
+        }
+    },
+    "required": ["profiles"]
+}
